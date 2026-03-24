@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakrament Bierzmowania - Prezentacja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden; /* Ukrywamy paski przewijania */
+            background-color: #000;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        /* Przyciemnienie tła dla czytelności */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        /* --- RÓŻNE STYLE UKŁADU DLA SLAJDÓW --- */
+        
+        .content {
+            padding: 40px;
+            max-width: 800px;
+            border-radius: 15px;
+            color: #fff;
+            transform: translateY(30px);
+            transition: transform 0.8s ease-out;
+        }
+
+        .slide.active .content {
+            transform: translateY(0);
+        }
+
+        /* Styl 1: Szklana karta na środku */
+        .style-center-glass {
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Styl 2: Tekst po lewej, ciemne tło */
+        .style-left-dark {
+            margin-left: 10%;
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 5px solid #e74c3c;
+        }
+
+        /* Styl 3: Tekst po prawej, elegancki minimalizm */
+        .style-right-minimal {
+            margin-left: auto;
+            margin-right: 10%;
+            text-align: right;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            background: linear-gradient(to left, rgba(0,0,0,0.8), transparent);
+        }
+
+        /* Styl 4: Wyróżniony tekst ze złotym akcentem */
+        .style-center-gold {
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.85);
+            border-top: 5px solid #f1c40f;
+            border-bottom: 5px solid #f1c40f;
+        }
+
+        /* Typografia */
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        h2.gold { color: #f1c40f; }
+        h2.red { color: #e74c3c; }
+
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        /* --- NAWIGACJA (Przełączniki) --- */
+        .controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 1px solid white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: white;
+            color: black;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            z-index: 10;
+            color: white;
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-counter"><span id="current-slide">1</span> / 9</div>
+
+    <div class="slider">
+        
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?q=80&w=2070&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-center-glass">
+                <h2>1. Co to jest bierzmowanie?</h2>
+                <p>Bierzmowanie to jeden z trzech sakramentów wtajemniczenia chrześcijańskiego. W teologii katolickiej jest to sakrament, w którym ochrzczony otrzymuje znamię daru Ducha Świętego. Nazwa pochodzi od słowa "bierzmo" (belka podtrzymująca dach) – sakrament ten ma umacniać wiarę.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-left-dark">
+                <h2 class="red">2. Co oznacza Słowo Boże?</h2>
+                <p>Słowo Boże to orędzie, przez które Bóg komunikuje się z człowiekiem, objawiając mu swoją miłość i plan zbawienia. Węższe znaczenie to Pismo Święte (Biblia). W najgłębszym sensie Słowem Bożym (Logosem) jest sam Jezus Chrystus.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1544427515-c277682dd2e6?q=80&w=2070&auto=format&fit=crop');">
+            <div class="overlay" style="background: rgba(0,0,0,0.2);"></div>
+            <div class="content style-right-minimal">
+                <h2>3. Związek chrztu i bierzmowania</h2>
+                <p>Bierzmowanie stanowi dopełnienie chrztu. Chrzest daje nowe życie w Chrystusie, a bierzmowanie umacnia to życie mocą Ducha Świętego. Chrzest jest jak zasianie ziarna wiary, bierzmowanie daje siłę, by to ziarno mogło wydać owoce.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2070&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-center-gold">
+                <h2 class="gold">4. Po co jest bierzmowanie?</h2>
+                <p>Sakrament ten udziela wierzącemu siedmiu darów Ducha Świętego. Uzdalnia człowieka do dojrzałego życia chrześcijańskiego, daje duchową siłę do mężnego wyznawania wiary, bronienia jej słowem i czynem oraz do aktywnego udziału w życiu Kościoła.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?q=80&w=2070&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-left-dark">
+                <h2>5. Co oznacza 7 Darów Ducha Świętego?</h2>
+                <p>To specjalne łaski ułatwiające życie zgodne z wolą Bożą. Są to dary:</p>
+                <ul>
+                    <li>Mądrości, Rozumu i Rady (do poznania Boga i siebie)</li>
+                    <li>Męstwa (do pokonywania trudności)</li>
+                    <li>Umiejętności, Pobożności i Bojaźni Bożej (do budowania relacji ze Stwórcą)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1499591934245-40b55745b905?q=80&w=2072&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-center-glass">
+                <h2>6. Jak działa i co robi Duch Święty?</h2>
+                <p>Duch Święty działa jako "Ożywiciel". Przemienia serce człowieka, prowadzi Kościół i uświęca wierzących. W Biblii nazywany jest Parakletem, czyli Pocieszycielem i Obrońcą. Daje wiernym odwagę do dawania świadectwa o Chrystusie i inspiruje do dobrych czynów.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=2053&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-right-minimal">
+                <h2>7. Po co namaszcza się bierzmowanego olejem?</h2>
+                <p>Namaszczenie jest znakiem duchowej "pieczęci". W starożytności namaszczano królów i wojowników, by dać im siłę. W bierzmowaniu oznacza to, że człowiek na zawsze staje się własnością Boga, jest chroniony Jego łaską i "namaszczony" do misji chrześcijańskiej.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1987&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-center-gold">
+                <h2 class="gold">8. Co oznacza słowo chrześcijanin?</h2>
+                <p>Słowo to pochodzi od greckiego terminu "Christos", co oznacza "Pomazaniec". Chrześcijanin to dosłownie "należący do Chrystusa". To osoba ochrzczona, która naśladuje życie Jezusa i stara się żyć według Jego nauki spisanej w Ewangelii.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=2070&auto=format&fit=crop');">
+            <div class="overlay"></div>
+            <div class="content style-center-glass" style="border-color: #f1c40f;">
+                <h2 class="gold">9. Co to jest Krzyżmo?</h2>
+                <p>Krzyżmo (święte krzyżmo) to specjalna mieszanina szlachetnej oliwy z oliwek i pachnącego balsamu. Jest ono uroczyście poświęcane przez biskupa podczas Mszy Krzyżma w Wielki Czwartek. Używa się go w najważniejszych momentach życia duchowego: przy chrzcie, bierzmowaniu oraz podczas święceń kapłańskich.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">&#8592; Poprzedni</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Następny &#8594;</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('current-slide');
+
+        function changeSlide(direction) {
+            slides[currentSlideIndex].classList.remove('active');
+            
+            currentSlideIndex += direction;
+            
+            // Zabezpieczenie przed wyjściem poza zakres
+            if (currentSlideIndex >= slides.length) {
+                currentSlideIndex = 0; // Zapętla do początku
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slides.length - 1; // Zapętla do końca
+            }
+            
+            slides[currentSlideIndex].classList.add('active');
+            counter.innerText = currentSlideIndex + 1;
+        }
+
+        // Możliwość przełączania strzałkami na klawiaturze
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+    </script>
+</body>
+</html>
